@@ -1,0 +1,8 @@
+# Node / tools
+node_modules/
+.DS_Store
+*.log
+
+
+# VS Code
+.vscode/
