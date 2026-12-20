@@ -1,4 +1,9 @@
-GRIDLOCK 1.0  /  Wplace stencil for desktop Chrome
+Gridlock wPlace Stencil 1.1 extension for Chrome browsers 
+
+UPDATE FROM 1.0
+Extract the complete ZIP to a new folder and disable the old extension.
+Follow steps 3–5 below with the new folder. Keep the old folder for rollback.
+The manifest loads several scripts, so copying only stencil.js will not work.
 
 INSTALL
 1. Extract this ZIP to a folder you plan to keep.
@@ -32,14 +37,30 @@ no pixels and stores no data across reloads. Normal Wplace clicks still
 work, including painting actions if you are in paint mode. PNGs are limited
 to 16,777,216 pixels in total and 16,384 pixels per side.
 
-HOW IT WORKS
-map.js observes the Wplace map's WebGL initialization to acquire MapLibre's
-map object. It temporarily wraps getContext and, during synchronous setup,
+DEVELOPMENT
+The extension runs directly from this folder with no build step. The
+manifest loads the isolated scripts in order. Keep stencil.js last.
+
+  map.js       Connects to MapLibre in the page and sends numeric events.
+  grid.js      Decodes camera and click events and computes pixel bounds.
+  images.js    Validates PNG dimensions and creates image bitmaps.
+  renderer.js  Draws the stencil and optional grid on a separate canvas.
+  panel.js     Handles the panel layout, controls, movement and labels.
+  stencil.js   Owns placement, image lifetime and the map connection state.
+
+During map setup, map.js temporarily wraps getContext and, synchronously,
 Function.prototype.call. The wrappers are restored when the map is found.
-It passes numeric camera and click data to content.js, which manages the
-panel and a separate transparent canvas. It uses a 2,048 by 2,048 tile
-world with 1,000 cells per tile and follows native render events. It uses
-the map's raster alignment at rest and fractional positions while moving.
+The renderer uses a 2,048 by 2,048 tile world with 1,000 cells per tile.
+It follows fractional positions during movement and raster alignment at rest.
+It clears the previous image bounds, including the last visible grid line.
+A pure pan leaves the controls alone. The bridge skips projection when
+the camera is unchanged.
+
+Run the optional tests from this directory with Node.js 20 or newer.
+  node --test tests/grid.test.cjs
+
+After editing a script, reload the extension in chrome://extensions and
+refresh Wplace. Repeat FIRST TEST above to verify the live map connection.
 
 LIMITS
 A site update to map initialization, the world dimensions or projection

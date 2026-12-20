@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Gridlock • Wplace Stencil",
-  "version": "1.0.0",
-  "description": "A local, click-once PNG guide for Wplace with a one-cell alignment test.",
+  "version": "1.1.0",
+  "description": "local, user friendly PNG guide for Wplace, has a one-cell alignment test.",
   "minimum_chrome_version": "111",
   "content_scripts": [
     {
@@ -13,7 +13,7 @@
     },
     {
       "matches": ["https://wplace.live/*"],
-      "js": ["content.js"],
+      "js": ["grid.js", "images.js", "renderer.js", "panel.js", "stencil.js"],
       "world": "ISOLATED",
       "run_at": "document_start"
     }
