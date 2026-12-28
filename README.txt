@@ -1,4 +1,4 @@
-Gridlock wPlace Stencil 1.1 extension for Chrome browsers 
+Gridlock wPlace Stencil 1.1.1 extension for Chrome browsers
 
 UPDATE FROM 1.0
 Extract the complete ZIP to a new folder and disable the old extension.
@@ -11,7 +11,9 @@ INSTALL
 3. Open chrome://extensions and turn on Developer mode.
 4. Click Load unpacked and select the folder containing manifest.json.
 5. Reload https://wplace.live/ and wait for READY in the upper left.
-   Move the panel by dragging the header. Use the minus button to collapse it.
+   Drag the header to move the panel. The dotted "Drag to move" grip turns
+   mint green on hover and while dragging. It stays visible when you
+   collapse the panel with the minus button.
 
 FIRST TEST
 Zoom in until you can easily distinguish cells. Leave painting mode first.

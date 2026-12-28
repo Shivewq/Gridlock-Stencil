@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Gridlock • Wplace Stencil",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "local, user friendly PNG guide for Wplace, has a one-cell alignment test.",
   "minimum_chrome_version": "111",
   "content_scripts": [

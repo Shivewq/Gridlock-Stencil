@@ -6,7 +6,13 @@ const stencilPanelMarkup = `
         section{font:13px/1.45 system-ui,sans-serif;color:#f7f9ff;background:#151e30;border:1px solid #39455a;
           border-radius:14px;width:min(264px,calc(100vw - 64px));box-shadow:0 5px 22px #09152b35;overflow:hidden}
         header,.row{display:flex;align-items:center;gap:7px}
-        header{padding:9px 11px 9px 14px;cursor:move;touch-action:none;user-select:none}
+        header{padding:9px 11px 9px 14px;cursor:grab;touch-action:none;user-select:none;flex-wrap:wrap}
+        .grip{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;
+          padding:4px;border-radius:7px;background:#222f45;color:#c0cee4;font:600 11px system-ui}
+        .grip::before{content:"";width:20px;height:10px;
+          background:radial-gradient(circle,currentColor 1.25px,transparent 1.5px) 0 0/5px 5px}
+        header:hover:not(:has(#fold:hover)) .grip,header.dragging .grip{color:#72efca;background:#1b403e}
+        header.dragging,header.dragging #fold{cursor:grabbing}
         strong{font-size:15px;letter-spacing:-.35px;margin-right:auto}
         .mark{height:16px;width:16px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
         .mark i{background:#72efca;border-radius:1px}.mark i:nth-child(2){opacity:.3}
@@ -24,13 +30,14 @@ const stencilPanelMarkup = `
         input{margin:0;accent-color:#72efca}input[type=range]{min-width:0;width:87px;cursor:pointer}
         #percent{flex:0 0 36px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
         .row.opts{border-top:1px solid #36425a;padding-top:11px;gap:9px}
-        .opts label{flex:initial}section.small{width:180px}
+        .opts label{flex:initial}section.small{width:min(204px,100vw)}
       </style>
       <section>
         <header title="Drag to move">
           <span class="mark"><i></i><i></i><i></i><i></i></span>
           <strong>Gridlock</strong><span id="state"></span>
           <button id="fold" title="Collapse panel" aria-expanded="true">−</button>
+          <span class="grip">Drag to move</span>
         </header>
         <main>
           <input hidden type="file" id="file" accept="image/png,.png">
@@ -133,11 +140,18 @@ function enablePanelMovement(host, root) {
     fit();
   };
   header.onpointerdown = event => {
-    if (event.button !== 0 || event.target.closest('button')) return;
+    if (event.button !== 0 || event.target.closest('button') || header.onpointermove) return;
     const dx = event.clientX - host.offsetLeft;
     const dy = event.clientY - host.offsetTop;
     header.setPointerCapture(event.pointerId);
-    header.onpointermove = next => position(next.clientX - dx, next.clientY - dy);
-    header.onlostpointercapture = () => { header.onpointermove = null; };
+    header.classList.add('dragging');
+    header.onpointermove = next => {
+      if (next.pointerId === event.pointerId) position(next.clientX - dx, next.clientY - dy);
+    };
+    header.onlostpointercapture = next => {
+      if (next.pointerId !== event.pointerId) return;
+      header.classList.remove('dragging');
+      header.onpointermove = header.onlostpointercapture = null;
+    };
   };
 }
