@@ -36,12 +36,13 @@
     const id = ++loadId;
     try {
       const image = await StencilImages.decode(file);
-      // Ignore a decode that finished after Clear, Test pixel or another PNG.
+      // Ignore a decode that finished after Clear, Test pixel or another image.
       if (id !== loadId) return image.close();
       replace(image);
     } catch (error) {
       if (id !== loadId) return;
-      state.error = error instanceof RangeError ? error.message : 'Could not open this PNG.';
+      state.error = error instanceof RangeError ? error.message :
+        'Could not open image. Try PNG, JPEG, WebP, AVIF, GIF or BMP.';
       panel.updateStatus(state, view);
     }
   }

@@ -40,8 +40,8 @@ const stencilPanelMarkup = `
           <span class="grip">Drag to move</span>
         </header>
         <main>
-          <input hidden type="file" id="file" accept="image/png,.png">
-          <div class="row"><button id="fileButton">Choose PNG</button>
+          <input hidden type="file" id="file" accept=".png,.apng,.jpg,.jpeg,.webp,.avif,.gif,.bmp">
+          <div class="row"><button id="fileButton" title="PNG, JPEG, WebP, AVIF, GIF or BMP">Choose image</button>
             <button id="pixel" title="Replace the current guide with one opaque black cell">Test pixel</button></div>
           <div class="row stats"><span id="name"></span><span id="size"></span></div>
           <div id="hint" role="status"></div>
@@ -81,8 +81,12 @@ function createStencilPanel(actions) {
     if (state.error) return state.error;
     if (!view) return 'Waiting for the Wplace map…';
     if (view.tilted) return 'Use a flat, north-up view.';
-    if (state.anchor) return StencilGrid.label(state.anchor);
-    if (!state.art) return 'Choose a PNG or try one black pixel.';
+    if (state.anchor) {
+      const label = StencilGrid.label(state.anchor);
+      return !state.hidden && Math.max(state.art.width, state.art.height) >= 1000
+        ? label + '\nZoom out to see the full image.' : label;
+    }
+    if (!state.art) return 'Choose an image or try one black pixel.';
     if (view.zoom < StencilGrid.minZoom) return 'Zoom in to select a cell.';
     return state.test ? 'Click one cell to test alignment.' : 'Click the top-left cell of your artwork.';
   }
@@ -105,7 +109,7 @@ function createStencilPanel(actions) {
 
   function update(state, view) {
     const { art, test, anchor } = state;
-    controls.name.textContent = test ? 'Black test pixel' : art ? art.width + ' × ' + art.height + ' PNG' : 'No image';
+    controls.name.textContent = test ? 'Black test pixel' : art ? art.width + ' × ' + art.height + ' px' : 'No image';
     opacity.value = test ? 100 : state.opacity;
     controls.percent.textContent = opacity.value + '%';
     opacity.disabled = grid.disabled = test;

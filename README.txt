@@ -1,4 +1,4 @@
-Gridlock wPlace Stencil 1.1.1 extension for Chrome browsers
+Gridlock wPlace Stencil 1.1.2 extension for Chrome browsers
 
 UPDATE FROM 1.0
 Extract the complete ZIP to a new folder and disable the old extension.
@@ -23,11 +23,14 @@ Wplace can move its selection pin. The black square and the tile and pixel
 numbers in Gridlock should stay fixed. Pan away and return, then zoom with
 your cursor away from the square. Press Reset to remove it and click again.
 
-USING A PNG
-Choose PNG replaces the current guide. Click the cell where the top-left
-corner of the PNG belongs. Each source pixel, including transparent padding,
-takes up one Wplace cell. The PNG starts at 50% opacity. Test pixel uses
-100% and leaves your PNG opacity setting alone. Grid adds thin lines inside
+USING AN IMAGE
+Choose image accepts PNG, JPEG, WebP, AVIF, GIF and BMP. Animated images
+use a single still frame. Click the cell where the top-left corner belongs.
+Each source pixel, including transparent padding, takes up one Wplace cell.
+If the panel says LOCKED but the corner looks empty, zoom out and look
+down and to the right of the selected cell.
+Images start at 50% opacity. Test pixel uses
+100% and leaves your image opacity setting alone. Grid adds thin lines inside
 the image when cells are at least six screen pixels wide.
 
 Hide / Show  •  Keep the same image and coordinates.
@@ -36,7 +39,7 @@ Clear        •  Remove the guide, discard the image and stop placing.
 
 The extension draws a local reference only. It sends no requests, paints
 no pixels and stores no data across reloads. Normal Wplace clicks still
-work, including painting actions if you are in paint mode. PNGs are limited
+work, including painting actions if you are in paint mode. Images are limited
 to 16,777,216 pixels in total and 16,384 pixels per side.
 
 DEVELOPMENT
@@ -45,7 +48,7 @@ manifest loads the isolated scripts in order. Keep stencil.js last.
 
   map.js       Connects to MapLibre in the page and sends numeric events.
   grid.js      Decodes camera and click events and computes pixel bounds.
-  images.js    Validates PNG dimensions and creates image bitmaps.
+  images.js    Decodes images and checks their dimensions.
   renderer.js  Draws the stencil and optional grid on a separate canvas.
   panel.js     Handles the panel layout, controls, movement and labels.
   stencil.js   Owns placement, image lifetime and the map connection state.
